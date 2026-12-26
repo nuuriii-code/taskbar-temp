@@ -10,7 +10,6 @@
 **Скачать последнюю версию:** [TaskbarTemp.zip](https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/TaskbarTemp.zip)
 
 - Все версии: https://github.com/nuuriii-code/taskbar-temp/releases
-- Манифест обновлений: [update.json](https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/update.json)
 - Размер архива ~110 МБ: внутри self-contained сборка (.NET устанавливать не нужно),
   служба датчиков и установщик.
 

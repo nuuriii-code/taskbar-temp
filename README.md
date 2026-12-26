@@ -17,8 +17,7 @@
 Распакуйте архив целиком в любую папку (не запускайте из самого архива), дважды
 щёлкните `install.cmd`, подтвердите UAC и дождитесь надписи «Done».
 
-![Плашка на панели задач](docs/plate.png)
-![Карточка подробностей](docs/card.png)
+
 
 ## Функционал
 
@@ -66,42 +65,3 @@
 - Вручную: скачать [TaskbarTemp.zip](https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/TaskbarTemp.zip),
   распаковать и запустить `install.cmd` — настройки сохраняются.
 
-## Установка и требования
-
-- Windows 10/11 x64. .NET устанавливать не нужно — runtime внутри архива.
-- Для чтения температуры процессора через PawnIO нужен драйвер PawnIO
-  (`C:\Program Files\PawnIO`). Если его нет — поставьте
-  [PawnIO](https://github.com/namazso/PawnIO.Setup/releases)
-  (`PawnIO_setup.exe -install -silent`) и перезапустите службу/ПК. GPU обычно
-  читается и без него.
-- Установка кладёт программу в `C:\Program Files\TaskbarTemp` (ACL: Users —
-  только чтение/выполнение), создаёт службу `TaskbarTempSensors`, ярлык
-  «Temperatures» на рабочем столе и задачу автозапуска `TaskbarTemp`.
-- Удаление: от админа выполнить
-  `sc.exe stop TaskbarTempSensors; sc.exe delete TaskbarTempSensors; Unregister-ScheduledTask -TaskName TaskbarTemp -Confirm:$false`
-  и удалить `C:\Program Files\TaskbarTemp`.
-
-## Сборка из исходников
-
-Нужен .NET SDK 10.
-
-```powershell
-dotnet publish .\src\TaskbarTemp\TaskbarTemp.csproj -c Release -o .\dist
-dotnet publish .\src\TaskbarTemp.Service\TaskbarTemp.Service.csproj -c Release -o .\dist\service
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install_autostart.ps1
-```
-
-Проект состоит из трёх сборок: `TaskbarTemp` (WPF-виджет), `TaskbarTemp.Sensors`
-(общий `TempReader` и протокол канала `SensorProtocol`) и `TaskbarTemp.Service`
-(служба `TaskbarTempService.exe`). Подробности — в комментариях исходников и в
-`SECURITY.md`.
-
-## Известные ограничения
-
-- Масштаб 125 %/150 %, второй монитор и автоскрытие панели задач реализованы, но
-  на тестовом ПК (100 %, один экран 1920×1080) вживую не проверялись.
-- GTX 1050 не отдаёт мощность GPU — строка «Мощность» у видеокарты скрывается,
-  если датчика нет.
-- Бинарник не подписан — при первом запуске возможны предупреждения SmartScreen.
-- Обновления ставятся только из репозитория `nuuriii-code/taskbar-temp`
-  (ссылка проверяется на домен GitHub, архив — по SHA-256 из `update.json`).

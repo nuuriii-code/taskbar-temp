@@ -11,8 +11,8 @@
     <RootNamespace>TaskbarTemp</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\temp.ico</ApplicationIcon>
-    <Version>2.0.9</Version>
-    <FileVersion>2.0.9.0</FileVersion>
+    <Version>2.0.10</Version>
+    <FileVersion>2.0.10.0</FileVersion>
     <Product>Температуры на панели задач</Product>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <NoWarn>$(NoWarn);NU1605;NU1701;NU1900</NoWarn>

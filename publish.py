@@ -20,6 +20,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -253,6 +255,25 @@ def push_files(token, owner, repo, files, message):
 
 def upload_asset(token, owner, repo, release_id, name, path, content_type):
     query = urllib.parse.urlencode({'name': name})
+    url = f'{UPLOADS}/repos/{owner}/{repo}/releases/{release_id}/assets?{query}'
+    curl = shutil.which('curl.exe') or shutil.which('curl')
+    if curl:
+        # Большой zip (сотни МБ) через urllib на Windows обрывается по таймауту
+        # записи — curl.exe с --data-binary держит соединение надёжнее.
+        result = subprocess.run(
+            [curl, '-sS', '--ssl-no-revoke', '--max-time', '600', '-X', 'POST',
+             '-H', 'Authorization: Bearer ' + token,
+             '-H', 'Accept: application/vnd.github+json',
+             '-H', 'Content-Type: ' + content_type,
+             '--data-binary', '@' + str(path),
+             '-w', '\n%{http_code}', url],
+            capture_output=True, text=True, encoding='utf-8', errors='replace')
+        body = result.stdout or ''
+        code = body.rsplit('\n', 1)[-1].strip()
+        if result.returncode != 0 or code not in ('200', '201'):
+            raise SystemExit(f'upload {name} failed: curl rc={result.returncode} http={code} {result.stderr[:300]}')
+        print(f'загружен ассет {name} ({path.stat().st_size:,} байт)')
+        return
     api(token, 'POST', f'/repos/{owner}/{repo}/releases/{release_id}/assets?{query}',
         body=path.read_bytes(), raw=True, base=UPLOADS, content_type=content_type)
 

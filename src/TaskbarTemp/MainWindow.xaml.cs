@@ -1061,7 +1061,7 @@ public partial class MainWindow : Window
                 var progress = new Progress<int>(p =>
                 {
                     if (!silent)
-                        UpdateItem.Header = $"Скачивание {info.Version}… {p}%";
+                        _ = Dispatcher.BeginInvoke(() => UpdateItem.Header = $"Скачивание {info.Version}… {p}%");
                 });
                 string zip = await Updater.DownloadAsync(info, progress, CancellationToken.None).ConfigureAwait(false);
                 if (silent)

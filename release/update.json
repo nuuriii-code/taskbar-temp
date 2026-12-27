@@ -1,7 +1,0 @@
-{
-  "version": "2.0.10",
-  "url": "https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/TaskbarTemp.zip",
-  "sha256": "ca887019261fefc854b526b894ee3041201ffb971bb9fd3d8786f953a7bb491a",
-  "size": 109988195,
-  "notes": "TaskbarTemp 2.0.10: исправлено обновление из виджета (прогресс скачивания обновляет меню в UI-потоке, без падения), добавлена встроенная проверка обновлений через GitHub Releases (update.json, SHA-256), пункты «Проверить обновления» и «Проверять обновления при запуске» в меню."
-}

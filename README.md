@@ -4,6 +4,8 @@
 
 **Скачать:** [TaskbarTemp.zip](https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/TaskbarTemp.zip)
 
+![TaskbarTemp](docs/widget.png)
+
 ## Функционал
 
 - Компактная плашка на панели задач слева от стрелки `^` с температурой CPU и GPU и подсветкой по нагреву.

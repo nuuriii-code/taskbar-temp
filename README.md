@@ -4,7 +4,7 @@
 
 **Скачать:** [TaskbarTemp.zip](https://github.com/nuuriii-code/taskbar-temp/releases/latest/download/TaskbarTemp.zip)
 
-![TaskbarTemp](docs/widget.png)
+![TaskbarTemp](docs/card.png)
 
 ## Функционал
 
